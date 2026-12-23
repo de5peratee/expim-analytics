@@ -1,0 +1,33 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": "15px",
+    "primaryColor": "#FEF1EB",
+    "primaryTextColor": "#1F2937",
+    "primaryBorderColor": "#EF5B24",
+    "lineColor": "#64748B",
+    "secondaryColor": "#F9FAFB",
+    "secondaryBorderColor": "#CBD5E1",
+    "secondaryTextColor": "#1F2937",
+    "tertiaryColor": "#FFFFFF",
+    "tertiaryBorderColor": "#E5E7EB",
+    "tertiaryTextColor": "#1F2937",
+    "clusterBkg": "#F9FAFB",
+    "clusterBorder": "#CBD5E1",
+    "edgeLabelBackground": "#FFFFFF",
+    "titleColor": "#1F2937"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "htmlLabels": true,
+    "padding": 16,
+    "nodeSpacing": 40,
+    "rankSpacing": 54
+  },
+  "er": {
+    "diagramPadding": 20,
+    "layoutDirection": "TB"
+  },
+  "themeCSS": ".cluster rect { fill: #F9FAFB !important; stroke: #CBD5E1 !important; stroke-width: 1.2px !important; } .nodeLabel, .label, .edgeLabel { font-weight: 500; } .cluster-label { font-weight: 700; }"
+}

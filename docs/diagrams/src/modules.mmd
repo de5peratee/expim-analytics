@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph Core["Ядро системы: общие данные и правила"]
+        direction LR
+        Goods["Товары и SKU<br/>products, listings"] --> Stock["Партии и FIFO<br/>receipts, sale_allocations"] --> Sales["Продажи и расходы<br/>sales, expenses"] --> Reports["Отчёты<br/>SQL-вьюхи и сервисы"]
+    end
+
+    Returns["Возвраты<br/>сторно продажи, восстановление партии"]
+    Warehouse["Склад FBO / FBS<br/>резервы, товары в пути"]
+    NewMarket["Новая площадка<br/>адаптер + записи в listings"]
+    Planning["Закупки и планирование<br/>оборачиваемость, ROI остатков"]
+    Ai["ИИ-ассистент<br/>читает отчёты и ссылки на операции"]
+
+    Core -.-> Returns
+    Core -.-> Warehouse
+    Core -.-> NewMarket
+    Core -.-> Planning
+    Core -.-> Ai
+
+    classDef accent fill:#fef1eb,stroke:#ef5b24,color:#1f2937,stroke-width:1.5px;
+    classDef plain fill:#ffffff,stroke:#cbd5e1,color:#1f2937;
+
+    class Stock,Sales accent;
+    class Goods,Reports,Returns,Warehouse,NewMarket,Planning,Ai plain;

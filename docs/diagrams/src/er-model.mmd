@@ -1,0 +1,46 @@
+erDiagram
+    PRODUCTS ||--o{ LISTINGS : "SKU на площадке"
+    PRODUCTS ||--o{ RECEIPTS : "поступления"
+    PRODUCTS ||--o{ SALES : "продажи"
+    SALES ||--o{ SALE_ALLOCATIONS : "FIFO-расшифровка"
+    RECEIPTS ||--o{ SALE_ALLOCATIONS : "списанные партии"
+    SALES ||--o{ EXPENSES : "расходы"
+
+    PRODUCTS {
+        int id PK
+        string name "название товара, уникальное"
+    }
+    LISTINGS {
+        int id PK
+        int product_id FK
+        string marketplace "Ozon или WB"
+        string external_sku "SKU на площадке, уникален вместе с marketplace"
+    }
+    RECEIPTS {
+        int id PK
+        date day "дата поступления"
+        int product_id FK
+        int qty "количество, шт."
+        int unit_cost "цена закупки, копейки"
+    }
+    SALES {
+        int id PK
+        date day "дата продажи"
+        int product_id FK
+        string marketplace "Ozon или WB"
+        int qty "количество, шт."
+        int unit_price "цена продажи, копейки"
+    }
+    SALE_ALLOCATIONS {
+        int id PK
+        int sale_id FK
+        int receipt_id FK
+        int qty "списано из партии, шт."
+        int unit_cost "цена партии, копейки"
+    }
+    EXPENSES {
+        int id PK
+        int sale_id FK
+        string type "commission, logistics, ads"
+        int amount "сумма, копейки"
+    }

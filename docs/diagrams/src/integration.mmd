@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph C1["1. Загрузка"]
+        direction TB
+        Ozon["Ozon Seller API"] --> AO["Адаптер Ozon<br/>ключи, пагинация, лимиты"]
+        Wb["Wildberries API"] --> AW["Адаптер WB<br/>ключи, пагинация, лимиты"]
+        AO --> Queue["Очередь загрузок<br/>окна по датам, повторы"]
+        AW --> Queue
+    end
+
+    subgraph C2["2. Сырые данные и проверка"]
+        direction TB
+        Raw[("Сырые ответы<br/>ID, версия, дата загрузки")] --> Check["Проверка и сопоставление<br/>SKU → товар, сверка строк и сумм"]
+        Check -. "неизвестный SKU, расхождение" .-> Errors["Очередь разбора<br/>и алерты"]
+    end
+
+    subgraph C3["3. Проведение и отчёт"]
+        direction TB
+        Journal[("Журнал операций<br/>sales, receipts, expenses")] --> Recalc["Пересчёт FIFO<br/>с минимальной затронутой даты"] --> Report["Отчёты и дашборд"]
+    end
+
+    Queue --> Raw
+    Check --> Journal
+
+    classDef accent fill:#fef1eb,stroke:#ef5b24,color:#1f2937,stroke-width:1.5px;
+    classDef plain fill:#ffffff,stroke:#cbd5e1,color:#1f2937;
+    classDef storage fill:#f7f8fa,stroke:#94a3b8,color:#1f2937;
+    classDef warn fill:#fff7ed,stroke:#fdba74,color:#9a3412;
+    classDef faded fill:#fbfbfc,stroke:#cbd5e1,color:#6b7280;
+
+    class Recalc,Check accent;
+    class AO,AW,Queue,Report plain;
+    class Raw,Journal storage;
+    class Errors warn;
+    class Ozon,Wb faded;

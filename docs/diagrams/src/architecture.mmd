@@ -1,0 +1,26 @@
+flowchart LR
+    Browser["Браузер<br/>дашборд и страница «О системе»"]
+    Http["HTTP-слой Laravel<br/>контроллер, валидация форм"]
+    Ledger["FifoLedger<br/>проведение, FIFO, отчёт"]
+    Sql["SQL отчётности<br/>sale_financials, stock.sql"]
+    Db[("SQLite<br/>products, listings, receipts<br/>sales, sale_allocations, expenses")]
+
+    Browser --> Http --> Ledger --> Sql --> Db
+    Ledger --> Db
+
+    subgraph Future["Целевая интеграция (план)"]
+        direction LR
+        Api["API Ozon и WB"] --> Adapters["Адаптеры площадок"] --> Queue["Очередь загрузок"] --> Raw[("Сырые ответы и ревизии")]
+    end
+
+    Raw -. "нормализация и идемпотентность" .-> Ledger
+
+    classDef accent fill:#fef1eb,stroke:#ef5b24,color:#1f2937,stroke-width:1.5px;
+    classDef plain fill:#ffffff,stroke:#cbd5e1,color:#1f2937;
+    classDef storage fill:#f7f8fa,stroke:#94a3b8,color:#1f2937;
+    classDef faded fill:#fbfbfc,stroke:#cbd5e1,color:#6b7280,stroke-dasharray: 4 3;
+
+    class Ledger accent;
+    class Http,Sql,Adapters,Queue plain;
+    class Db,Raw storage;
+    class Api,Browser faded;
